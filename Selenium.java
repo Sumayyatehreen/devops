@@ -12,6 +12,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 public class Selenium {
 
     public static void main(String[] args) throws Exception {
+    	System.setProperty("webdriver.chrome.silentOutput", "true");
+    	 Logger.getLogger("org.openqa.selenium").setLevel(Level.OFF);
         String username = "vvce24cse0508@vvce.ac.in";
         String password = "Summu@786";
         String expectedTitle = "IONERP";
