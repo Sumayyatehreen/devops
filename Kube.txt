@@ -1,0 +1,36 @@
+
+Step 1: Deploy & Expose
+
+kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+kubectl get deployments
+kubectl get services
+kubectl get pods
+kubectl get pods -o wide
+kubectl port-forward service/web-app-service 9091:80
+
+Step 2: Load-Balancing Test
+
+kubectl describe service web-app-service
+kubectl run test-client --image=curlimages/curl --restart=Never -it --rm -- sh 
+$ for i in $(seq 1 20); do 
+  echo "Request $i"
+  curl -s http://web-app-service
+  echo  
+  done
+
+Step 3: Self-Healing & Availability
+
+Terminal 1 (Start continuous traffic):
+
+kubectl run test-client --image=curlimages/curl --restart=Never -it --rm -- sh 
+$ while true; do 
+curl -s http://web-app-service
+echo sleep 1
+done
+
+Terminal 2 (Delete a pod and watch auto-recovery):
+
+kubectl get pods
+kubectl delete pod <podname>
+kubectl get pods -w
